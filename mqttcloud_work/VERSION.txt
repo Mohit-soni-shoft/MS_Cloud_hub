@@ -1,0 +1,5 @@
+Industrial MQTT Cloud — MS Cloud 2.5.0
+Company: Mohit Soni Innovation
+Admin: MS Cloud
+Customer: MS Client
+Base project: supplied MS_Cloud_v2_1_Mohit_Soni_Innovation.zip

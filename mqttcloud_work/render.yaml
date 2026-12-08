@@ -1,0 +1,20 @@
+# Render Blueprint: ONE web service = website (Admin "/" + Client "/portal") + API + MQTT workers.
+services:
+  - type: web
+    name: ms-cloud
+    runtime: docker
+    plan: starter              # needed for the persistent disk and so MQTT keeps running (free plan sleeps)
+    healthCheckPath: /health
+    disk:
+      name: mscloud-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false            # Render asks you to type it
+      - key: PLC_DATA_TIMEOUT_SECONDS
+        value: "60"
